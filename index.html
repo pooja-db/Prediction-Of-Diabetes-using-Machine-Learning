@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 400px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0072ff;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            animation: slideUp 0.5s ease;
+        }
+
+        .diabetic {
+            background: rgba(255, 0, 0, 0.3);
+        }
+
+        .normal {
+            background: rgba(0, 255, 0, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0;}
+            to { transform: translateY(0); opacity: 1;}
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🧬 Diabetes Predictor</h2>
+
+        <form method="post" action="/predict">
+            <input type="number" step="any" name="num_preg" placeholder="Pregnancies" required>
+            <input type="number" step="any" name="glucose_conc" placeholder="Glucose Level" required>
+            <input type="number" step="any" name="diastolic_bp" placeholder="Blood Pressure" required>
+            <input type="number" step="any" name="insulin" placeholder="Insulin" required>
+            <input type="number" step="any" name="bmi" placeholder="BMI" required>
+            <input type="number" step="any" name="diab_pred" placeholder="Diabetes Pedigree Function" required>
+            <input type="number" step="any" name="age" placeholder="Age" required>
+            <input type="number" step="any" name="skin" placeholder="Skin Thickness" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result
+                {% if 'Diabetic' in prediction_text %}diabetic{% else %}normal{% endif %}">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
